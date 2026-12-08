@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-110024-CF9D-KKSG110Neg2Product",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, define the shifted binomial determinant\n\n\\[G_{1,1,0,-2}(n)=\\det_{0\\le r,c\\le n-1}\\left(2^{r+1}\\binom{r+4c}{4c+1}+\\binom{-r+4c-2}{4c+1}\\right).\\]\n\nProve that for every $n\\ge 1$,\n\n\\[G_{1,1,0,-2}(n)=-4\\prod_{i=1}^{n}\\frac{(3i-2)\\,\\Gamma\\!\\left(6i-5\\right)\\,\\Gamma\\!\\left(\\frac{i}{4}\\right)}{8\\,\\Gamma\\!\\left(5i-4\\right)\\,\\Gamma\\!\\left(\\frac{5i}{4}\\right)}.\\]",
+          "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.7): a product for the shifted binomial determinant",
+          "value": "The conjecture would give an explicit product for a family of binomial determinants of every positive size. Proposition 22 would then also give a product for the related determinant with shifts (5, 2, 5, 1)."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，定义移位二项式行列式\n\n\\[G_{1,1,0,-2}(n)=\\det_{0\\le r,c\\le n-1}\\left(2^{r+1}\\binom{r+4c}{4c+1}+\\binom{-r+4c-2}{4c+1}\\right).\\]\n\n证明对每个 $n\\ge 1$，都有\n\n\\[G_{1,1,0,-2}(n)=-4\\prod_{i=1}^{n}\\frac{(3i-2)\\,\\Gamma\\!\\left(6i-5\\right)\\,\\Gamma\\!\\left(\\frac{i}{4}\\right)}{8\\,\\Gamma\\!\\left(5i-4\\right)\\,\\Gamma\\!\\left(\\frac{5i}{4}\\right)}.\\]",
+          "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 式 (10.7) 的移位二项式行列式乘积公式",
+          "value": "该猜想若成立，将给出任意正阶的这一族二项式行列式的显式乘积。结合命题 22，还可得到移位参数为 (5, 2, 5, 1) 的相关行列式的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Koutschan",
+          "Christian Krattenthaler",
+          "Michael J. Schlosser"
+        ],
+        "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.7), p. 33. The determinant is defined on p. 32 and the binomial coefficient in equation (1.2), p. 1.",
+        "path": "README.md",
+        "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed the product evaluation in 2024. Their Proposition 22, equation (10.3), gives a shift relation for the same determinant.",
+        "revision": "f677345b51d8d2d73aa5e559ac3ff81555b42180",
+        "sha256": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c"
+      },
+      "state": "preparing",
+      "target_digest": "eea3e052856dc2b3b485894dce825f9994e58d7580c19db9242b28cbb37dfb1a"
+    }
+  }
 }
