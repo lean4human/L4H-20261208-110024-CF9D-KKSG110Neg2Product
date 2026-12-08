@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Size 1 is included. The statement starts above size 0.",
+      "clause": "positive-size",
+      "conclusion": "The implication asserts the product equality at every admissible size.",
+      "definitions": "Natural n is the order of the square matrix.",
+      "dependencies": "Conjecture 23 opens with the quantifier for equations (10.5) through (10.9), p. 33.",
+      "hypotheses": "The only size hypothesis is 1 ≤ n.",
+      "nonvacuity": "The size hypothesis holds at n = 1.",
+      "quantifiers": "Every positive integer n is quantified.",
+      "scope_and_credit": "This review covers equation (10.7) by Christoph Koutschan, Christian Krattenthaler, and Michael J. Schlosser.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "b = 0 gives 1. The negative upper argument −2 at r = c = 0 gives choose(−2,1) = −2.",
+      "clause": "generalized-binomial",
+      "conclusion": "The coefficient agrees with equation (1.2) on each matrix entry.",
+      "definitions": "For b ≥ 0, Ring.choose over ℚ is the falling factorial divided by b!, by Ring.choose_eq_smul.",
+      "dependencies": "Equation (1.2), p. 1, and Mathlib.RingTheory.Binomial.",
+      "hypotheses": "For b < 0 the helper returns zero before converting b to a natural. Matrix bottoms are 4c+1.",
+      "nonvacuity": "At least the entry with r = c = 0 occurs for every admissible size.",
+      "quantifiers": "The helper takes every rational top a and integer bottom b.",
+      "scope_and_credit": "The convention is the three authors’ equation (1.2). Restricting the helper’s top to ℚ covers all integer inputs in (10.7).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the single entry and determinant are −2, checked in Lean.",
+      "clause": "shifted-determinant",
+      "conclusion": "Matrix.det yields the specified determinant in ℚ. Casting its value to ℝ preserves the determinant because ℚ → ℝ is a ring homomorphism.",
+      "definitions": "Substituting α=1, β=1, γ=0, δ=−2 gives the power 2^(r+1), the two tops r+4c and −r+4c−2, and the common bottom 4c+1.",
+      "dependencies": "Section 10, p. 32, defines G. Lean uses Mathlib’s finite matrix determinant.",
+      "hypotheses": "n ≥ 1 and the generalized binomial convention suffice.",
+      "nonvacuity": "The determinant is defined for each size admitted by the quantifier.",
+      "quantifiers": "Fin n indexes both rows and columns by 0 through n−1.",
+      "scope_and_credit": "Proposition 22, equation (10.3), gives the same authors’ size reduction for n ≥ 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1, Γ(5/4) = (1/4)Γ(1/4) and Γ(1)=1, so the product expression equals −2.",
+      "clause": "gamma-product",
+      "conclusion": "The determinant equals −4 times the product with numerator (3i−2)Γ(6i−5)Γ(i/4) and denominator 8Γ(5i−4)Γ(5i/4).",
+      "definitions": "Real.Gamma is Euler’s gamma function at 6i−5, i/4, 5i−4, and 5i/4.",
+      "dependencies": "Equation (10.7), p. 33, and Mathlib.Analysis.SpecialFunctions.Gamma.Basic.",
+      "hypotheses": "At i ≥ 1 all four arguments are positive. The denominator is strictly positive.",
+      "nonvacuity": "The finite product starts at i=1 for every positive n and all factors are well-defined.",
+      "quantifiers": "j in Finset.range n corresponds bijectively to i = j+1 in {1,…,n}.",
+      "scope_and_credit": "The product is Conjecture 23, equation (10.7), in arXiv:2401.08481v1. The separate determinant ratios in (10.11) and later evaluations of (10.8) and (10.9) concern different conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b0d04170281f48ca82e799146dd126d3b1aeed641366fda623618060c075c4b7",
+  "repository": "lean4human/L4H-20261208-110024-CF9D-KKSG110Neg2Product",
+  "reviewer_operation": "site-review-RnvWp-I5WCpSfjt4KLNo-Iy-jPocNOc56Wgsf8xll1o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper supplies the binomial convention on p. 1, the four-parameter matrix on p. 32, and the positive-size quantifier and product on p. 33. These account for every definition, hypothesis and factor in the frozen target. The cited reduction and neighboring ratio concern the same determinant, and the claimed conclusion is the full product evaluation of (10.7).",
+  "source_digest": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c",
+  "target_id": "proposition"
+}

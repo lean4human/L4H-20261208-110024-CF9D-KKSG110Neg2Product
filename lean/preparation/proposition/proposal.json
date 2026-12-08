@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every $n\\ge 1$,",
+      "id": "positive-size",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[\\binom{a}{b}=\\begin{cases}\\dfrac{\\prod_{k=0}^{b-1}(a-k)}{b!}, & b\\ge 0,\\\\[4pt] 0, & b<0.\\end{cases}\\]",
+      "id": "generalized-binomial",
+      "lean_fragment": "if b < 0 then 0 else Ring.choose a b.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[G_{1,1,0,-2}(n)=\\det_{0\\le r,c\\le n-1}\\left(2^{r+1}\\binom{r+4c}{4c+1}+\\binom{-r+4c-2}{4c+1}\\right).\\]",
+      "id": "shifted-determinant",
+      "lean_fragment": "(Matrix.of fun r c : Fin n =>\n    (2 : ℚ) ^ (r.val + 1) *\n      kksBinom ((r.val : ℚ) + 4 * (c.val : ℚ)) (4 * (c.val : ℤ) + 1) +\n    kksBinom (-(r.val : ℚ) + 4 * (c.val : ℚ) - 2) (4 * (c.val : ℤ) + 1)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\[G_{1,1,0,-2}(n)=-4\\prod_{i=1}^{n}\\frac{(3i-2)\\,\\Gamma\\!\\left(6i-5\\right)\\,\\Gamma\\!\\left(\\frac{i}{4}\\right)}{8\\,\\Gamma\\!\\left(5i-4\\right)\\,\\Gamma\\!\\left(\\frac{5i}{4}\\right)}.\\]",
+      "id": "gamma-product",
+      "lean_fragment": "(kksG110Neg2 n : ℝ) =\n      -4 * ∏ j ∈ Finset.range n,\n        let i : ℝ := (j : ℝ) + 1\n        ((3 * i - 2) * Real.Gamma (6 * i - 5) * Real.Gamma (i / 4)) /\n          (8 * Real.Gamma (5 * i - 4) * Real.Gamma (5 * i / 4))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f677345b51d8d2d73aa5e559ac3ff81555b42180",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target fixes this determinant over the rationals and expresses the conjectured product using Euler’s gamma function over the reals. Proposition 22 relates it to the family with shifts (5, 2, 5, 1).",
+      "credit": "Christoph Koutschan, Christian Krattenthaler, and Michael J. Schlosser proposed equation (10.7) and proved the reduction (10.3) in arXiv:2401.08481v1 (2024), §10, pp. 32–33.",
+      "motivation": "Section 10 of the paper studies determinant evaluations with four shifts and stride four in the binomial coefficients. Equation (10.7) asks for a product at every positive size for the shifts (1, 1, 0, −2).",
+      "statement": "For a positive integer $n$, define the shifted binomial determinant\n\n\\[G_{1,1,0,-2}(n)=\\det_{0\\le r,c\\le n-1}\\left(2^{r+1}\\binom{r+4c}{4c+1}+\\binom{-r+4c-2}{4c+1}\\right).\\]\n\nProve that for every $n\\ge 1$,\n\n\\[G_{1,1,0,-2}(n)=-4\\prod_{i=1}^{n}\\frac{(3i-2)\\,\\Gamma\\!\\left(6i-5\\right)\\,\\Gamma\\!\\left(\\frac{i}{4}\\right)}{8\\,\\Gamma\\!\\left(5i-4\\right)\\,\\Gamma\\!\\left(\\frac{5i}{4}\\right)}.\\]",
+      "title": "Koutschan–Krattenthaler–Schlosser Conjecture 23, equation (10.7): a product for the shifted binomial determinant"
+    },
+    "zh": {
+      "contribution": "Lean 在有理数上定义行列式，并在实数上用欧拉伽马函数陈述猜想的乘积。命题 22 将该行列式降阶为移位 (5, 2, 5, 1) 的行列式。",
+      "credit": "Christoph Koutschan、Christian Krattenthaler 和 Michael J. Schlosser 在 2024 年预印本 arXiv:2401.08481v1 第 10 节第 32–33 页提出式 (10.7)，并证明降阶关系式 (10.3)。",
+      "motivation": "论文第 10 节考察含四个移位参数、二项式列参数步长为 4 的行列式。式 (10.7) 猜测移位 (1, 1, 0, −2) 在每个正阶都满足所给乘积公式。",
+      "statement": "对正整数 $n$，定义移位二项式行列式\n\n\\[G_{1,1,0,-2}(n)=\\det_{0\\le r,c\\le n-1}\\left(2^{r+1}\\binom{r+4c}{4c+1}+\\binom{-r+4c-2}{4c+1}\\right).\\]\n\n证明对每个 $n\\ge 1$，都有\n\n\\[G_{1,1,0,-2}(n)=-4\\prod_{i=1}^{n}\\frac{(3i-2)\\,\\Gamma\\!\\left(6i-5\\right)\\,\\Gamma\\!\\left(\\frac{i}{4}\\right)}{8\\,\\Gamma\\!\\left(5i-4\\right)\\,\\Gamma\\!\\left(\\frac{5i}{4}\\right)}.\\]",
+      "title": "Koutschan–Krattenthaler–Schlosser 猜想 23 式 (10.7) 的移位二项式行列式乘积公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-110024-CF9D-KKSG110Neg2Product",
+  "review_scope": {
+    "boundary_cases": "n = 1 is admissible. At n = 1 both expressions equal −2. For the generalized binomial coefficient b = 0 gives the empty product and b < 0 gives zero.",
+    "correspondence": {
+      "conclusion": "The rational determinant, viewed in ℝ, equals the product in equation (10.7), with prefactor −4.",
+      "correspondence": "Fin n implements the zero-based row and column bounds. The finite product index j is mapped to i=j+1. The arithmetic, signs, and constants agree in the paper, both portal translations, and the Lean target.",
+      "definitions": "The falling factorial binomial convention, the two terms at shifts (1,1,0,−2), the determinant over indices 0,…,n−1, and Euler’s gamma function all agree.",
+      "hypotheses": "The order is any integer n ≥ 1. Each factor index is a positive integer, so all four gamma arguments are positive.",
+      "reviewer": "site-review-RnvWp-I5WCpSfjt4KLNo-Iy-jPocNOc56Wgsf8xll1o",
+      "scope": "The full statement of (10.7) is retained. The other equations in Conjecture 23 concern separate closed products or ratios. The source itself identifies (10.8) with (10.1).",
+      "source_statement": "arXiv:2401.08481v1 §10, Conjecture 23, equation (10.7), printed and PDF p. 33. Section 10, p. 32, defines G, and §1, equation (1.2), p. 1, defines the generalized binomial coefficient."
+    },
+    "dependencies": "Sections 1 and 10 give the source definitions. The frozen target compiles against Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and depends on propext, Classical.choice, and Quot.sound.",
+    "domains": "Natural sizes with 1 ≤ n, rational matrix entries with integer binomial lower indices, and real gamma factors.",
+    "nonvacuity": "There are admissible sizes starting at 1. The rational matrix is defined for each such size and every denominator in the product is positive.",
+    "preparer": "site-publication-f677345b51d8d2d73aa5e559ac3ff81555b42180",
+    "reviewer": "site-review-RnvWp-I5WCpSfjt4KLNo-Iy-jPocNOc56Wgsf8xll1o",
+    "source_sha256": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c",
+    "target_digest": "eea3e052856dc2b3b485894dce825f9994e58d7580c19db9242b28cbb37dfb1a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Koutschan",
+      "Christian Krattenthaler",
+      "Michael J. Schlosser"
+    ],
+    "locator": "arXiv:2401.08481v1, §10, Conjecture 23, equation (10.7), p. 33. The determinant is defined on p. 32 and the binomial coefficient in equation (1.2), p. 1.",
+    "path": "README.md",
+    "prior_credit": "Koutschan, Krattenthaler, and Schlosser proposed the product evaluation in 2024. Their Proposition 22, equation (10.3), gives a shift relation for the same determinant.",
+    "revision": "f677345b51d8d2d73aa5e559ac3ff81555b42180",
+    "sha256": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c"
+  },
+  "source_digest": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c",
+  "sources": {
+    "README.md": {
+      "sha256": "a806345da76fce54baf0d5f754cd65811d2db743a3955a34419db373e4b4788c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.Binomial\n\nopen scoped BigOperators\n\n/-- The generalized binomial coefficient of equation (1.2). -/\nnoncomputable def kksBinom (a : ℚ) (b : ℤ) : ℚ :=\n  if b < 0 then 0 else Ring.choose a b.toNat\n\n/-- The determinant in Section 10 with shifts (1, 1, 0, −2).\nRows and columns have indices 0 through n − 1. -/\nnoncomputable def kksG110Neg2 (n : ℕ) : ℚ :=\n  (Matrix.of fun r c : Fin n =>\n    (2 : ℚ) ^ (r.val + 1) *\n      kksBinom ((r.val : ℚ) + 4 * (c.val : ℚ)) (4 * (c.val : ℤ) + 1) +\n    kksBinom (-(r.val : ℚ) + 4 * (c.val : ℚ) - 2) (4 * (c.val : ℤ) + 1)).det\n\n/-- Conjecture 23, equation (10.7), in arXiv:2401.08481v1.\nIn the product, j + 1 runs through the source indices 1 through n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (kksG110Neg2 n : ℝ) =\n      -4 * ∏ j ∈ Finset.range n,\n        let i : ℝ := (j : ℝ) + 1\n        ((3 * i - 2) * Real.Gamma (6 * i - 5) * Real.Gamma (i / 4)) /\n          (8 * Real.Gamma (5 * i - 4) * Real.Gamma (5 * i / 4))\n",
+    "state": "preparing",
+    "target_digest": "eea3e052856dc2b3b485894dce825f9994e58d7580c19db9242b28cbb37dfb1a"
+  },
+  "target_id": "proposition"
+}
